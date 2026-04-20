@@ -16,6 +16,7 @@ description: "HWP/HWPX 한글 문서를 읽고, 요약 준비하고, 생성하�
 | "이 내용을 한글 문서로 만들어줘" | `md_to_hwpx.py` (기본 템플릿) |
 | "이 템플릿에 내용 채워줘" | `fill_template.py` |
 | "이 문서의 **스타일에 맞춰** 내 글을 한글 문서로 만들어줘" | `clone_style.py` |
+| "이 스타일을 **템플릿으로 추출해 저장**해둬 (나중에 여러 번 쓸 거야)" | `analyze_style.py` → 결과를 이후 `clone_style.py`에 재입력 |
 | "`.hwp` 파일 ..." | "한글에서 `.hwpx` 로 저장 후 다시 주세요" 안내 |
 | "미리보기 / 어떻게 생겼는지" | 사용자에게 원본 `.hwpx`를 한글·한컴뷰어·LibreOffice로 직접 열어보라고 안내 |
 
@@ -54,6 +55,12 @@ python ~/.hwp-skill/skill/scripts/fill_template.py <tmpl.hwpx> -o <out.hwpx> \
 # 5) 참고 문서 스타일을 내 MD에 입혀 새 HWPX 생성 (스타일 클론)
 python ~/.hwp-skill/skill/scripts/clone_style.py <reference.hwpx> <content.md> \
   -o <out.hwpx> [--meta creator="..."]
+
+# 6) 스타일을 재사용 가능한 템플릿으로 미리 분리 (analyze → N회 apply)
+python ~/.hwp-skill/skill/scripts/analyze_style.py <reference.hwpx> -o <style.hwpx>
+# 이후 같은 스타일을 여러 번 쓸 때:
+python ~/.hwp-skill/skill/scripts/clone_style.py <style.hwpx> <content1.md> -o out1.hwpx
+python ~/.hwp-skill/skill/scripts/clone_style.py <style.hwpx> <content2.md> -o out2.hwpx
 ```
 
 ## 4. 필수 준수 규칙

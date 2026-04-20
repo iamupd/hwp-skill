@@ -33,6 +33,7 @@
 | Markdown → HWPX | `python skill/scripts/md_to_hwpx.py <file.md> -o out.hwpx` |
 | 템플릿 `{{var}}` 채우기 | `python skill/scripts/fill_template.py <tmpl.hwpx> -o out.hwpx --vars-json v.json` |
 | **참고 문서 스타일 클론** | `python skill/scripts/clone_style.py <ref.hwpx> <content.md> -o out.hwpx` |
+| **스타일 템플릿 추출(재사용)** | `python skill/scripts/analyze_style.py <ref.hwpx> -o style.hwpx` |
 
 ## 원라인 설치
 

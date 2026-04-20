@@ -76,6 +76,31 @@ def _check_cache_timing() -> bool:
     return ok
 
 
+def _check_analyze_then_apply() -> bool:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    style = OUT_DIR / '_style.hwpx'
+    c1, _, e1 = _run([
+        'python', 'skill/scripts/analyze_style.py',
+        'skill/evals/fixtures/sample.hwpx',
+        '-o', str(style),
+    ])
+    ok = _assert('analyze_style exit 0', c1 == 0, e1.strip()[:200])
+    ok &= _assert('style.hwpx created', style.is_file())
+    md = OUT_DIR / '_content_for_style.md'
+    md.write_text('# 재사용 제목\n\n본문 한 줄.\n\n- A\n- B\n', encoding='utf-8')
+    out = OUT_DIR / '_applied.hwpx'
+    c2, _, e2 = _run([
+        'python', 'skill/scripts/clone_style.py',
+        str(style), str(md), '-o', str(out),
+    ])
+    ok &= _assert('clone_style (apply) exit 0', c2 == 0, e2.strip()[:200])
+    c3, text, e3 = _run(['python', 'skill/scripts/to_markdown.py', str(out)])
+    ok &= _assert('to_markdown exit 0', c3 == 0, e3.strip()[:200])
+    ok &= _assert('heading preserved', '# 재사용 제목' in text)
+    ok &= _assert('bullet preserved', '- A' in text)
+    return ok
+
+
 def _check_clone_style_roundtrip() -> bool:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     src_md = OUT_DIR / '_clone_in.md'
@@ -133,6 +158,8 @@ def main() -> int:
             ok = _check_md_roundtrip()
         elif runner == 'clone_style_roundtrip':
             ok = _check_clone_style_roundtrip()
+        elif runner == 'analyze_then_apply':
+            ok = _check_analyze_then_apply()
         else:
             ok = _check_standard(ev)
         if not ok:

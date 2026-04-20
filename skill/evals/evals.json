@@ -53,6 +53,11 @@
       "custom_runner": "clone_style_roundtrip"
     },
     {
+      "id": "analyze-then-apply",
+      "description": "analyze_style이 내놓는 스타일 템플릿을 clone_style에 재입력해도 heading·bullet이 보존된다.",
+      "custom_runner": "analyze_then_apply"
+    },
+    {
       "id": "convert-hwp-legacy",
       "description": "legacy .hwp (OLE binary) 파일에서 본문 텍스트가 의존성 없이 추출된다.",
       "cmd": ["python", "skill/scripts/to_markdown.py", "skill/evals/fixtures/sample.hwp"],
