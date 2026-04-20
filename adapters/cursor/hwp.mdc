@@ -23,6 +23,7 @@ alwaysApply: false
 | 요약 전 변환 캐시 | `python ~/.hwp-skill/skill/scripts/summarize_prepare.py <file.hwpx>` |
 | Markdown → HWPX | `python ~/.hwp-skill/skill/scripts/md_to_hwpx.py <file.md> -o out.hwpx` |
 | 템플릿 채우기 | `python ~/.hwp-skill/skill/scripts/fill_template.py <tmpl.hwpx> --vars-json vars.json -o out.hwpx` |
+| 참고 문서 스타일 클론 | `python ~/.hwp-skill/skill/scripts/clone_style.py <ref.hwpx> <content.md> -o out.hwpx` |
 
 ## 핵심 규칙
 

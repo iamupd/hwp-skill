@@ -48,6 +48,11 @@
       "custom_runner": "md_roundtrip"
     },
     {
+      "id": "clone-style-roundtrip",
+      "description": "참고 hwpx 스타일을 MD에 입혀 생성한 뒤 다시 MD로 변환해도 heading·bullet이 구조적으로 보존된다.",
+      "custom_runner": "clone_style_roundtrip"
+    },
+    {
       "id": "hwp-rejected-with-hint",
       "description": "legacy .hwp는 지원하지 않고, 사용자에게 hwpx로 저장하라고 안내한다.",
       "cmd": ["python", "skill/scripts/to_markdown.py", "skill/evals/fixtures/sample.hwp"],

@@ -76,6 +76,28 @@ def _check_cache_timing() -> bool:
     return ok
 
 
+def _check_clone_style_roundtrip() -> bool:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    src_md = OUT_DIR / '_clone_in.md'
+    src_md.write_text(
+        '# 헤딩 테스트\n\n## 서브섹션\n\n본문 문장입니다.\n\n- 첫 항목\n- 두 번째 항목\n',
+        encoding='utf-8',
+    )
+    hwpx = OUT_DIR / '_clone_out.hwpx'
+    c1, _, e1 = _run([
+        'python', 'skill/scripts/clone_style.py',
+        'skill/evals/fixtures/sample.hwpx', str(src_md),
+        '-o', str(hwpx),
+    ])
+    ok = _assert('clone_style exit 0', c1 == 0, e1.strip()[:200])
+    c2, out, e2 = _run(['python', 'skill/scripts/to_markdown.py', str(hwpx)])
+    ok &= _assert('to_markdown exit 0', c2 == 0, e2.strip()[:200])
+    ok &= _assert('H1 preserved', '# 헤딩 테스트' in out)
+    ok &= _assert('H2 preserved', '## 서브섹션' in out)
+    ok &= _assert('bullet preserved', '- 첫 항목' in out)
+    return ok
+
+
 def _check_md_roundtrip() -> bool:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     src_md = OUT_DIR / '_in.md'
@@ -109,6 +131,8 @@ def main() -> int:
             ok = _check_cache_timing()
         elif runner == 'md_roundtrip':
             ok = _check_md_roundtrip()
+        elif runner == 'clone_style_roundtrip':
+            ok = _check_clone_style_roundtrip()
         else:
             ok = _check_standard(ev)
         if not ok:

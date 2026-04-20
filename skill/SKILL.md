@@ -15,6 +15,7 @@ description: "HWPX 한글 문서를 읽고, 요약 준비하고, 생성하고, �
 | "한글 파일을 마크다운으로 바꿔줘" | `to_markdown.py` |
 | "이 내용을 한글 문서로 만들어줘" | `md_to_hwpx.py` (기본 템플릿) |
 | "이 템플릿에 내용 채워줘" | `fill_template.py` |
+| "이 문서의 **스타일에 맞춰** 내 글을 한글 문서로 만들어줘" | `clone_style.py` |
 | "`.hwp` 파일 ..." | "한글에서 `.hwpx` 로 저장 후 다시 주세요" 안내 |
 | "미리보기 / 어떻게 생겼는지" | 사용자에게 원본 `.hwpx`를 한글·한컴뷰어·LibreOffice로 직접 열어보라고 안내 |
 
@@ -22,11 +23,12 @@ description: "HWPX 한글 문서를 읽고, 요약 준비하고, 생성하고, �
 
 | 포맷 | 읽기 | 쓰기 |
 |---|---|---|
-| **HWPX** (`.hwpx`) | ✅ 네이티브 OWPML — 제목·본문·표·불릿·굵게/기울임 | ✅ 템플릿 `{{var}}` 치환 · Markdown → HWPX |
+| **HWPX** (`.hwpx`) | ✅ 네이티브 OWPML — 제목·본문·표·불릿·굵게/기울임 | ✅ 템플릿 `{{var}}` 치환 · Markdown → HWPX · **참고 문서 스타일 클론** |
 | **HWP 5.0 바이너리** (`.hwp`) | ❌ | ❌ |
 
+- **스타일 클론**: 참고 HWPX의 폰트·스타일·페이지 설정·글머리표 paraPr을 그대로 유지한 채 사용자의 Markdown을 입혀 새 HWPX를 만든다. 참고 문서에 `{{var}}` 같은 플레이스홀더가 없어도 동작.
 - 레거시 `.hwp`는 "한글 프로그램에서 `.hwpx` 로 저장 후 다시 주세요" 안내로 대응한다.
-- 외부 렌더 엔진·뷰어 프로세스 의존 없음. 순수 Python(`lxml` + `zipfile`) 으로 동작.
+- 외부 렌더 엔진·뷰어 프로세스 의존 없음. 순수 Python(`lxml` + `zipfile` + `markdown-it-py`) 으로 동작.
 - **라이선스**: MIT, 상업 이용 자유.
 
 ## 3. 스크립트 CLI 레퍼런스
@@ -48,6 +50,10 @@ python ~/.hwp-skill/skill/scripts/fill_template.py <tmpl.hwpx> -o <out.hwpx> \
 # 또는 반복 --var:
 python ~/.hwp-skill/skill/scripts/fill_template.py <tmpl.hwpx> -o <out.hwpx> \
   --var title="..." --var date="..." --var body="..."
+
+# 5) 참고 문서 스타일을 내 MD에 입혀 새 HWPX 생성 (스타일 클론)
+python ~/.hwp-skill/skill/scripts/clone_style.py <reference.hwpx> <content.md> \
+  -o <out.hwpx> [--meta creator="..."]
 ```
 
 ## 4. 필수 준수 규칙
