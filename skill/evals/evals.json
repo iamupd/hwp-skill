@@ -34,7 +34,7 @@
         "-o", "skill/evals/_out/filled.hwpx",
         "--var", "title=테스트",
         "--var", "date=2026-04-20",
-        "--var", "author=rhwp-skill",
+        "--var", "author=hwp-skill",
         "--var", "body=본문입니다."
       ],
       "expect": {
@@ -46,6 +46,16 @@
       "id": "md-to-hwpx-roundtrip",
       "description": "MD를 HWPX로 만든 뒤 다시 MD로 변환해도 제목과 본문이 살아있다.",
       "custom_runner": "md_roundtrip"
+    },
+    {
+      "id": "convert-hwp-legacy",
+      "description": "legacy .hwp 바이너리를 Markdown으로 변환 — 본문 문장이 보존돼야 한다.",
+      "cmd": ["python", "skill/scripts/to_markdown.py", "skill/evals/fixtures/sample.hwp"],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "회귀 테스트용 샘플"
+      },
+      "skip_if_no_node": true
     },
     {
       "id": "render-preview-svg",

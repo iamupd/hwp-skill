@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "rhwp-skill"
+name = "hwp-skill"
 version = "0.1.0"
 description = "HWP/HWPX Skill for Claude Code and Cursor — powered by rhwp"
 readme = "README.md"
@@ -15,8 +15,8 @@ dependencies = [
 ]
 
 [project.scripts]
-rhwp-md-to-hwpx   = "rhwp_skill.cli:md_to_hwpx"
-rhwp-fill-template = "rhwp_skill.cli:fill_template"
+hwp-md-to-hwpx   = "hwp_skill.cli:md_to_hwpx"
+hwp-fill-template = "hwp_skill.cli:fill_template"
 
 [tool.hatch.build.targets.wheel]
 packages = ["skill/scripts"]

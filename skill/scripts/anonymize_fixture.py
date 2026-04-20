@@ -17,8 +17,8 @@ from _hwpx_io import read_hwpx, write_hwpx  # noqa: E402
 
 
 NEUTRAL = {
-    "creator":     "rhwp-skill",
-    "lastsaveby":  "rhwp-skill",
+    "creator":     "hwp-skill",
+    "lastsaveby":  "hwp-skill",
     "date":        "2026-04-20",
 }
 NEUTRAL_ISO = "2026-04-20T00:00:00Z"
@@ -42,7 +42,7 @@ def anonymize(path: Path) -> None:
 
     ver = files.get("version.xml", b"")
     ver = re.sub(
-        rb'application="[^"]*"', b'application="rhwp-skill"', ver,
+        rb'application="[^"]*"', b'application="hwp-skill"', ver,
     )
     ver = re.sub(
         rb'appVersion="[^"]*"', b'appVersion="0.1.0"', ver,

@@ -6,8 +6,8 @@ absolute path. Re-runs the conversion only when the source file has changed
 (keyed on absolute path + mtime_ns + size).
 
 Cache location:
-  - Windows: %LOCALAPPDATA%\\rhwp-skill\\cache\\md
-  - POSIX:   $XDG_CACHE_HOME/rhwp-skill/md (falls back to ~/.cache)
+  - Windows: %LOCALAPPDATA%\\hwp-skill\\cache\\md
+  - POSIX:   $XDG_CACHE_HOME/hwp-skill/md (falls back to ~/.cache)
 """
 
 from __future__ import annotations
@@ -25,10 +25,10 @@ from to_markdown import convert  # noqa: E402
 def _cache_root() -> Path:
     if os.name == 'nt':
         base = os.environ.get('LOCALAPPDATA') or str(Path.home() / 'AppData' / 'Local')
-        return Path(base) / 'rhwp-skill' / 'cache' / 'md'
+        return Path(base) / 'hwp-skill' / 'cache' / 'md'
     xdg = os.environ.get('XDG_CACHE_HOME')
     base = Path(xdg) if xdg else Path.home() / '.cache'
-    return base / 'rhwp-skill' / 'md'
+    return base / 'hwp-skill' / 'md'
 
 
 def _cache_key(src: Path) -> str:
@@ -61,8 +61,8 @@ def main() -> int:
     if not src.exists():
         print(f'error: not found: {src}', file=sys.stderr)
         return 2
-    if src.suffix.lower() != '.hwpx':
-        print(f'error: not a .hwpx file: {src}', file=sys.stderr)
+    if src.suffix.lower() not in ('.hwpx', '.hwp'):
+        print(f'error: not a .hwp or .hwpx file: {src}', file=sys.stderr)
         return 2
 
     path = prepare(src, force=args.force)

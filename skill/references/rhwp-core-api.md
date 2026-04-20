@@ -1,6 +1,6 @@
 # `@rhwp/core` 사용 레시피 (미리보기 전용)
 
-rhwp-skill에서 `@rhwp/core`(MIT, Rust+WASM)는 **페이지 렌더**(SVG)에만 사용한다. 읽기/파싱은 Python+lxml로 대체했다 (HWPX는 네이티브 OWPML 파싱이 더 정확).
+hwp-skill에서 `@rhwp/core`(MIT, Rust+WASM)는 **페이지 렌더**(SVG)에만 사용한다. 읽기/파싱은 Python+lxml로 대체했다 (HWPX는 네이티브 OWPML 파싱이 더 정확).
 
 ## 기본 초기화 (Node.js)
 

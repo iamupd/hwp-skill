@@ -1,5 +1,5 @@
 {
-  "name": "rhwp-skill",
+  "name": "hwp-skill",
   "version": "0.1.0",
   "description": "HWP/HWPX Skill for Claude Code and Cursor — powered by rhwp",
   "type": "module",
@@ -20,6 +20,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/iamupd/rhwp-skill.git"
+    "url": "https://github.com/iamupd/hwp-skill.git"
   }
 }

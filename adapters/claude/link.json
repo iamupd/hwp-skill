@@ -1,5 +1,5 @@
 {
-  "description": "Installer metadata. The actual skill body lives at ../../skill and is copied to ~/.claude/skills/rhwp by install.sh / install.ps1.",
+  "description": "Installer metadata. The actual skill body lives at ../../skill and is copied to ~/.claude/skills/hwp by install.sh / install.ps1.",
   "source": "../../skill",
-  "target": "~/.claude/skills/rhwp"
+  "target": "~/.claude/skills/hwp"
 }
