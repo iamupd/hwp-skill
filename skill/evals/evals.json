@@ -1,5 +1,5 @@
 {
-  "skill_name": "rhwp",
+  "skill_name": "hwp",
   "version": "0.1.0",
   "evals": [
     {
@@ -48,28 +48,12 @@
       "custom_runner": "md_roundtrip"
     },
     {
-      "id": "convert-hwp-legacy",
-      "description": "legacy .hwp 바이너리를 Markdown으로 변환 — 본문 문장이 보존돼야 한다.",
+      "id": "hwp-rejected-with-hint",
+      "description": "legacy .hwp는 지원하지 않고, 사용자에게 hwpx로 저장하라고 안내한다.",
       "cmd": ["python", "skill/scripts/to_markdown.py", "skill/evals/fixtures/sample.hwp"],
       "expect": {
-        "exit_code": 0,
-        "stdout_contains": "회귀 테스트용 샘플"
-      },
-      "skip_if_no_node": true
-    },
-    {
-      "id": "render-preview-svg",
-      "description": "render_preview로 SVG 파일이 생성된다.",
-      "cmd": [
-        "node", "skill/scripts/render_preview.mjs",
-        "skill/evals/fixtures/sample.hwpx",
-        "--out", "skill/evals/_out/preview"
-      ],
-      "expect": {
-        "exit_code": 0,
-        "creates_file": "skill/evals/_out/preview/page-01.svg"
-      },
-      "skip_if_no_node": true
+        "exit_code": 3
+      }
     }
   ]
 }

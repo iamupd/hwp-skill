@@ -9,33 +9,11 @@ as GFM pipe tables, and preserves bold/italic inline runs.
 from __future__ import annotations
 
 import argparse
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from _hwpx_io import read_hwpx, parse_xml, xpath, NS  # noqa: E402
-
-_HWP_HELPER = Path(__file__).parent / '_hwp_extract.mjs'
-
-
-def _convert_hwp(path: Path) -> str:
-    """Delegate to the Node helper that uses @rhwp/core."""
-    node = shutil.which('node')
-    if not node:
-        raise SystemExit(
-            'error: .hwp support requires Node.js (not found on PATH). '
-            'Install Node 20+ or convert the file to .hwpx first.'
-        )
-    res = subprocess.run(
-        [node, str(_HWP_HELPER), str(path)],
-        capture_output=True, text=True,
-        encoding='utf-8', errors='replace',
-    )
-    if res.returncode != 0:
-        raise SystemExit(f'hwp extraction failed ({res.returncode}):\n{res.stderr}')
-    return res.stdout
 
 
 def _style_index(header_root):
@@ -110,7 +88,10 @@ def _render_table(tbl, charpr_idx) -> str:
 def convert(hwpx_path: str | Path) -> str:
     path = Path(hwpx_path)
     if path.suffix.lower() == '.hwp':
-        return _convert_hwp(path)
+        raise SystemExit(
+            'error: legacy .hwp binary is not supported. '
+            'Open the file in Hangul (한글) and save it as .hwpx, then retry.'
+        )
     files = read_hwpx(path)
     hdr = parse_xml(files['Contents/header.xml'])
     style_idx = _style_index(hdr)
@@ -169,8 +150,12 @@ def main() -> int:
     args = ap.parse_args()
 
     ext = Path(args.input).suffix.lower()
-    if ext not in ('.hwpx', '.hwp'):
-        print(f'error: not a .hwp or .hwpx file: {args.input}', file=sys.stderr)
+    if ext == '.hwp':
+        print('error: legacy .hwp binary is not supported. '
+              'Save as .hwpx in Hangul first.', file=sys.stderr)
+        return 3
+    if ext != '.hwpx':
+        print(f'error: not a .hwpx file: {args.input}', file=sys.stderr)
         return 2
 
     md = convert(args.input)

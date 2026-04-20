@@ -19,7 +19,6 @@ function Need($cmd) {
 }
 
 Need git
-Need node
 Need python
 
 if (-not $ReinstallOnly) {
@@ -30,11 +29,6 @@ if (-not $ReinstallOnly) {
     Log "cloning into $InstallDir"
     git clone --depth=1 $RepoUrl $InstallDir
   }
-
-  Log 'installing Node dependencies (@rhwp/core, sharp)'
-  Push-Location $InstallDir
-  npm ci --omit=dev --no-fund --no-audit
-  Pop-Location
 
   Log 'installing Python dependencies (lxml, markdown-it-py)'
   python -m pip install --upgrade --quiet -e $InstallDir

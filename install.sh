@@ -19,8 +19,7 @@ need() {
 }
 
 need git
-need node
-need python3 || need python
+PY="$(command -v python3 || command -v python)" || fail "missing required tool: python3"
 
 # ---- 1. sync repo ----
 if [[ "$REINSTALL_ONLY" != "--reinstall-only" ]]; then
@@ -32,23 +31,18 @@ if [[ "$REINSTALL_ONLY" != "--reinstall-only" ]]; then
     git clone --depth=1 "$REPO_URL" "$INSTALL_DIR"
   fi
 
-  # ---- 2. deps ----
-  log "installing Node dependencies (@rhwp/core, sharp)"
-  ( cd "$INSTALL_DIR" && npm ci --omit=dev --no-fund --no-audit )
-
   log "installing Python dependencies (lxml, markdown-it-py)"
-  PY="$(command -v python3 || command -v python)"
   "$PY" -m pip install --upgrade --quiet -e "$INSTALL_DIR" || \
     "$PY" -m pip install --upgrade --quiet --user -e "$INSTALL_DIR"
 fi
 
-# ---- 3. claude skill placement ----
+# ---- 2. claude skill placement ----
 log "placing Claude skill at $CLAUDE_SKILL_DIR"
 mkdir -p "$(dirname "$CLAUDE_SKILL_DIR")"
 rm -rf "$CLAUDE_SKILL_DIR"
 cp -R "$INSTALL_DIR/skill" "$CLAUDE_SKILL_DIR"
 
-# ---- 4. cursor rule placement (best-effort) ----
+# ---- 3. cursor rule placement (best-effort) ----
 if [[ -d "$HOME/.cursor" || -d "$HOME/Library/Application Support/Cursor" ]]; then
   log "placing Cursor rule at $CURSOR_RULES_DIR/hwp.mdc"
   mkdir -p "$CURSOR_RULES_DIR"
@@ -57,9 +51,8 @@ else
   log "cursor not detected — skipping .cursor/rules placement"
 fi
 
-# ---- 5. smoke test ----
+# ---- 4. smoke test ----
 log "running smoke test"
-PY="$(command -v python3 || command -v python)"
 "$PY" "$INSTALL_DIR/skill/scripts/to_markdown.py" \
   "$INSTALL_DIR/skill/evals/fixtures/sample.hwpx" >/dev/null
 

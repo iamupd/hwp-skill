@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "hwp-skill"
 version = "0.1.0"
-description = "HWP/HWPX Skill for Claude Code and Cursor — powered by rhwp"
+description = "HWPX skill for Claude Code and Cursor — Python-only, MIT"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

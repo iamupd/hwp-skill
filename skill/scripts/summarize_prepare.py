@@ -61,8 +61,12 @@ def main() -> int:
     if not src.exists():
         print(f'error: not found: {src}', file=sys.stderr)
         return 2
-    if src.suffix.lower() not in ('.hwpx', '.hwp'):
-        print(f'error: not a .hwp or .hwpx file: {src}', file=sys.stderr)
+    if src.suffix.lower() == '.hwp':
+        print('error: legacy .hwp binary is not supported. '
+              'Save as .hwpx in Hangul first.', file=sys.stderr)
+        return 3
+    if src.suffix.lower() != '.hwpx':
+        print(f'error: not a .hwpx file: {src}', file=sys.stderr)
         return 2
 
     path = prepare(src, force=args.force)
