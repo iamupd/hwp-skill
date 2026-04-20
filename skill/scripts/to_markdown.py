@@ -88,10 +88,8 @@ def _render_table(tbl, charpr_idx) -> str:
 def convert(hwpx_path: str | Path) -> str:
     path = Path(hwpx_path)
     if path.suffix.lower() == '.hwp':
-        raise SystemExit(
-            'error: legacy .hwp binary is not supported. '
-            'Open the file in Hangul (한글) and save it as .hwpx, then retry.'
-        )
+        from _hwp_binary import extract_hwp  # lazy import
+        return extract_hwp(path)
     files = read_hwpx(path)
     hdr = parse_xml(files['Contents/header.xml'])
     style_idx = _style_index(hdr)
@@ -150,12 +148,8 @@ def main() -> int:
     args = ap.parse_args()
 
     ext = Path(args.input).suffix.lower()
-    if ext == '.hwp':
-        print('error: legacy .hwp binary is not supported. '
-              'Save as .hwpx in Hangul first.', file=sys.stderr)
-        return 3
-    if ext != '.hwpx':
-        print(f'error: not a .hwpx file: {args.input}', file=sys.stderr)
+    if ext not in ('.hwpx', '.hwp'):
+        print(f'error: not a .hwp or .hwpx file: {args.input}', file=sys.stderr)
         return 2
 
     md = convert(args.input)

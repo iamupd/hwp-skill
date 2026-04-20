@@ -28,7 +28,7 @@
 
 | 기능 | CLI |
 |---|---|
-| HWPX → Markdown | `python skill/scripts/to_markdown.py <file.hwpx>` |
+| HWP/HWPX → Markdown | `python skill/scripts/to_markdown.py <file.hwp[x]>` |
 | 요약 전 변환·캐시 | `python skill/scripts/summarize_prepare.py <file.hwpx>` |
 | Markdown → HWPX | `python skill/scripts/md_to_hwpx.py <file.md> -o out.hwpx` |
 | 템플릿 `{{var}}` 채우기 | `python skill/scripts/fill_template.py <tmpl.hwpx> -o out.hwpx --vars-json v.json` |
@@ -65,10 +65,10 @@ iwr -useb https://raw.githubusercontent.com/iamupd/hwp-skill/main/install.ps1 | 
 
 | 포맷 | 읽기 | 쓰기 |
 |---|---|---|
-| `.hwpx` (HWPX / OWPML) | ✅ 제목·본문·표·불릿·굵게/기울임 | ✅ 템플릿 치환 · MD→HWPX |
-| `.hwp` (레거시 바이너리) | ❌ "한글에서 `.hwpx`로 저장 후 다시 주세요" 안내 | ❌ |
+| `.hwpx` (HWPX / OWPML) | ✅ 제목·본문·표·불릿·굵게/기울임 | ✅ 템플릿 치환 · MD→HWPX · 스타일 클론 |
+| `.hwp` (레거시 바이너리) | ✅ 의존성 없는 OLE 스캔 (본문 텍스트 추출) | ❌ "한글에서 `.hwpx`로 저장 후 다시 주세요" 안내 |
 
-> 대부분의 한국 사용자는 한컴 오피스가 설치되어 있어 `.hwp` → `.hwpx` 저장이 한 번의 **다른 이름으로 저장**으로 끝납니다. 이 스킬은 그 이후를 단순·안전·MIT로 처리합니다.
+> `.hwp` 파서는 [`iamupd/hwp-extractor`](https://github.com/iamupd/hwp-extractor)에서 이식한 무의존 구현입니다. 구조(표·제목 레벨) 정확도는 HWPX 경로가 더 높으므로, 원본을 한글에서 `.hwpx`로 재저장할 수 있으면 그쪽을 권장합니다.
 
 ## 사용 예 (Claude Code / Cursor)
 

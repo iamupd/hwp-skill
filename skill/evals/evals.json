@@ -53,11 +53,12 @@
       "custom_runner": "clone_style_roundtrip"
     },
     {
-      "id": "hwp-rejected-with-hint",
-      "description": "legacy .hwp는 지원하지 않고, 사용자에게 hwpx로 저장하라고 안내한다.",
+      "id": "convert-hwp-legacy",
+      "description": "legacy .hwp (OLE binary) 파일에서 본문 텍스트가 의존성 없이 추출된다.",
       "cmd": ["python", "skill/scripts/to_markdown.py", "skill/evals/fixtures/sample.hwp"],
       "expect": {
-        "exit_code": 3
+        "exit_code": 0,
+        "stdout_contains": "회귀 테스트용 샘플"
       }
     }
   ]

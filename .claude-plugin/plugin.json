@@ -1,0 +1,10 @@
+{
+  "name": "hwp",
+  "description": "HWP/HWPX skill for Claude Code and Cursor — read, summarize, generate, template-fill, and clone reference style. Python-only, MIT.",
+  "version": "0.1.0",
+  "author": {
+    "name": "iamupd"
+  },
+  "repository": "https://github.com/iamupd/hwp-skill",
+  "license": "MIT"
+}
