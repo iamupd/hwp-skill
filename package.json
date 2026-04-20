@@ -1,0 +1,25 @@
+{
+  "name": "rhwp-skill",
+  "version": "0.1.0",
+  "description": "HWP/HWPX Skill for Claude Code and Cursor — powered by rhwp",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "to-md": "node skill/scripts/to_markdown.mjs",
+    "summarize-prepare": "node skill/scripts/summarize_prepare.mjs",
+    "render-preview": "node skill/scripts/render_preview.mjs",
+    "test": "node skill/evals/run.mjs"
+  },
+  "dependencies": {
+    "@rhwp/core": "^0.7.3",
+    "sharp": "^0.33.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iamupd/rhwp-skill.git"
+  }
+}

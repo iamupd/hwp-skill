@@ -1,0 +1,76 @@
+---
+name: rhwp
+description: "HWP/HWPX 한글 문서를 읽고, 요약 준비하고, 생성하고, 템플릿을 채우고, 페이지를 미리보기 하는 스킬. '한글 문서', '한글 파일', 'hwpx', 'HWPX', '.hwp', '.hwpx 파일 만들어줘', '한글 보고서', '공문', '기안문', '한글로 작성', '한글로 변환'과 같은 요청이 나오면 반드시 이 스킬을 사용한다. OWPML(KS X 6101) XML을 lxml로 직접 다루고, 페이지 미리보기는 @rhwp/core(WASM)를 사용한다. 일반 Word(.docx)는 docx 스킬, 텍스트 한글화는 일반 번역으로 분리한다."
+---
+
+# rhwp-skill
+
+한글 HWPX 문서용 통합 스킬. 설치 경로는 사용자 홈의 `~/.rhwp-skill/skill/`이며, 모든 스크립트 경로는 이 디렉터리 기준이다.
+
+## 1. 언제 이 스킬을 쓰는가
+
+| 사용자 요청 | 매핑 |
+|---|---|
+| "이 hwpx 요약/분석해줘" | `summarize_prepare.py` → Markdown → LLM 요약 |
+| "hwpx를 마크다운으로 바꿔줘" | `to_markdown.py` |
+| "이 내용을 한글 문서로 만들어줘" | `md_to_hwpx.py` (기본 템플릿) |
+| "이 템플릿에 내용 채워줘" | `fill_template.py` |
+| "한글 페이지 어떻게 생겼는지 보여줘" | `render_preview.mjs` |
+
+## 2. 지원 범위 (v0.1)
+
+- **HWPX 읽기**: 제목(개요 스타일), 본문, 표, 불릿 리스트, 굵게/기울임.
+- **HWPX 쓰기**: 템플릿 기반 `{{var}}` 치환, MD 입력 → HWPX 생성.
+- **HWPX 미리보기**: 페이지별 SVG/PNG.
+- **HWP(레거시 바이너리)**: 쓰기 미지원. 읽기는 v2 이월. 사용자에게 "먼저 한글에서 `.hwpx`로 저장해 주세요"라고 안내.
+- **상업 이용**: 스킬 본체는 MIT. `@rhwp/core`도 MIT.
+
+## 3. 스크립트 CLI 레퍼런스
+
+```bash
+# 1) HWPX → Markdown (stdout 또는 -o 파일)
+python ~/.rhwp-skill/skill/scripts/to_markdown.py <file.hwpx> [-o out.md]
+
+# 2) 요약 준비 (캐시 자동 관리, Markdown 캐시 경로를 stdout에 출력)
+python ~/.rhwp-skill/skill/scripts/summarize_prepare.py <file.hwpx> [--force] [--print-content]
+
+# 3) Markdown/TXT → HWPX (기본 템플릿 사용, --template로 다른 템플릿 지정 가능)
+python ~/.rhwp-skill/skill/scripts/md_to_hwpx.py <file.md> -o <out.hwpx> \
+  [--template <tmpl.hwpx>] [--title "..."] [--var author="..."]
+
+# 4) 템플릿 채우기 ({{var}} 치환)
+python ~/.rhwp-skill/skill/scripts/fill_template.py <tmpl.hwpx> -o <out.hwpx> \
+  --vars-json vars.json
+# 또는
+python ~/.rhwp-skill/skill/scripts/fill_template.py <tmpl.hwpx> -o <out.hwpx> \
+  --var title="..." --var date="..." --var body="..."
+
+# 5) 페이지 미리보기 (SVG 또는 PNG)
+node ~/.rhwp-skill/skill/scripts/render_preview.mjs <file.hwpx> \
+  [--out <dir>] [--format svg|png] [--pages 1,2,5-7] [--scale 2]
+```
+
+## 4. 필수 준수 규칙
+
+1. **요약/분석 요청에는 반드시 `summarize_prepare.py` 먼저**. 같은 파일을 두 번 파싱하지 않는다. 캐시 키는 `abs_path + mtime_ns + size`.
+2. **사용자 업로드 템플릿 우선**. `.hwpx`가 업로드되어 있고 "이 양식으로" 같은 문구가 있으면 100% 그 파일 사용. 없으면 `~/.rhwp-skill/skill/assets/templates/report.hwpx`.
+3. **치환·생성 후 시각 검증**: 중요한 산출물은 `render_preview.mjs`로 1쪽 이상 렌더해 사용자에게 이미지로 확인시킨다.
+4. **절대경로 사용**. Windows/Unix 혼용 — 경로는 `Path.resolve` 수준에서 처리.
+5. **linesegarray 캐시 주의**: 템플릿의 텍스트 길이를 크게 바꾸는 치환 후에는 해당 문단의 `<hp:linesegarray>` 내 `<hp:lineseg>`를 제거해야 한다. `fill_template.py`는 자동 처리. 직접 XML을 만질 때는 `references/namespace-pitfalls.md` 참조.
+6. **mimetype 규칙**: HWPX ZIP의 `mimetype` 엔트리는 첫 번째이자 `STORED`(비압축). `_hwpx_io.write_hwpx()` 사용 시 자동 보장.
+
+## 5. 참조 문서
+
+- `references/hwpx-owpml.md` — OWPML 문단·표·헤딩 매핑 규칙
+- `references/namespace-pitfalls.md` — 한글 뷰어가 까다롭게 구는 함정들
+- `references/placeholder-syntax.md` — `{{var}}` 및 미래 확장 예정 문법
+- `references/rhwp-core-api.md` — `@rhwp/core` 사용 레시피 (미리보기 전용)
+
+## 6. 업데이트
+
+```bash
+cd ~/.rhwp-skill && git pull
+npm update @rhwp/core
+python -m pip install --upgrade -e .
+bash install.sh --reinstall-only   # Windows: powershell -File install.ps1 --reinstall-only
+```

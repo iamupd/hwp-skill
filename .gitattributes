@@ -1,0 +1,16 @@
+# Keep shell scripts and Python sources at LF so they run on POSIX
+# regardless of Windows checkout settings.
+*.sh        text eol=lf
+*.py        text eol=lf
+*.mjs       text eol=lf
+*.json      text eol=lf
+*.md        text eol=lf
+*.yml       text eol=lf
+*.toml      text eol=lf
+*.mdc       text eol=lf
+
+# HWPX/bin assets as binary (ZIP packages)
+*.hwpx      binary
+*.hwp       binary
+*.png       binary
+*.wasm      binary

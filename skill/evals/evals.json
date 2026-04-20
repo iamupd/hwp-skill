@@ -1,0 +1,65 @@
+{
+  "skill_name": "rhwp",
+  "version": "0.1.0",
+  "evals": [
+    {
+      "id": "convert-sample-to-md",
+      "description": "sample.hwpx를 Markdown으로 변환하여 golden과 일치하는지 확인한다.",
+      "cmd": ["python", "skill/scripts/to_markdown.py", "skill/evals/fixtures/sample.hwpx"],
+      "expect": {
+        "exit_code": 0,
+        "stdout_equals_file": "skill/evals/fixtures/golden/sample.md"
+      }
+    },
+    {
+      "id": "cache-returns-path",
+      "description": "summarize_prepare가 캐시 파일 경로를 stdout에 출력하고 파일이 실제 존재한다.",
+      "cmd": ["python", "skill/scripts/summarize_prepare.py", "skill/evals/fixtures/sample.hwpx"],
+      "expect": {
+        "exit_code": 0,
+        "stdout_is_existing_file": true
+      }
+    },
+    {
+      "id": "cache-hit-faster-than-miss",
+      "description": "동일 입력 두 번째 호출은 첫 번째보다 빠르다(캐시 히트 검증).",
+      "custom_runner": "cache_timing"
+    },
+    {
+      "id": "fill-template-no-residue",
+      "description": "기본 템플릿을 모든 변수로 채우면 {{ 토큰이 잔존하지 않는다.",
+      "cmd": [
+        "python", "skill/scripts/fill_template.py",
+        "skill/assets/templates/report.hwpx",
+        "-o", "skill/evals/_out/filled.hwpx",
+        "--var", "title=테스트",
+        "--var", "date=2026-04-20",
+        "--var", "author=rhwp-skill",
+        "--var", "body=본문입니다."
+      ],
+      "expect": {
+        "exit_code": 0,
+        "stdout_contains": "tokens remaining: 0"
+      }
+    },
+    {
+      "id": "md-to-hwpx-roundtrip",
+      "description": "MD를 HWPX로 만든 뒤 다시 MD로 변환해도 제목과 본문이 살아있다.",
+      "custom_runner": "md_roundtrip"
+    },
+    {
+      "id": "render-preview-svg",
+      "description": "render_preview로 SVG 파일이 생성된다.",
+      "cmd": [
+        "node", "skill/scripts/render_preview.mjs",
+        "skill/evals/fixtures/sample.hwpx",
+        "--out", "skill/evals/_out/preview"
+      ],
+      "expect": {
+        "exit_code": 0,
+        "creates_file": "skill/evals/_out/preview/page-01.svg"
+      },
+      "skip_if_no_node": true
+    }
+  ]
+}

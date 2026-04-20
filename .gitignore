@@ -1,0 +1,22 @@
+node_modules/
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Local cache / scratch
+.cache/
+scratch/
+tmp/
+skill/evals/_out/
+*.preview/
+*.assets/
+
+# Editor
+.vscode/
+.idea/
